@@ -1,0 +1,288 @@
+{
+  "info": {
+    "name": "Knowledge Base Search API",
+    "description": "Collection for testing the Knowledge Base Search API with hybrid retrieval",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        },
+        "description": "Check if the API is running and initialized"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Machine learning is a subset of artificial intelligence that focuses on algorithms that can learn from data. It enables computers to improve their performance on a task through experience.\",\n  \"title\": \"Introduction to Machine Learning\",\n  \"category\": \"AI\",\n  \"tags\": [\"machine-learning\", \"ai\", \"algorithms\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase"]
+        },
+        "description": "Add a new document to the knowledge base"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Document - Python",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Python is a high-level programming language known for its simplicity and readability. It is widely used in web development, data science, artificial intelligence, and automation.\",\n  \"title\": \"Python Programming Language\",\n  \"category\": \"Programming\",\n  \"tags\": [\"python\", \"programming\", \"language\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase"]
+        },
+        "description": "Add a document about Python"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Document - JavaScript",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"JavaScript is a versatile programming language that runs in web browsers and on servers. It is essential for modern web development and enables interactive web applications.\",\n  \"title\": \"JavaScript Programming\",\n  \"category\": \"Programming\",\n  \"tags\": [\"javascript\", \"web-development\", \"programming\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase"]
+        },
+        "description": "Add a document about JavaScript"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Document - Neural Networks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Neural networks are computing systems inspired by biological neural networks. They consist of interconnected nodes (neurons) that process information and learn patterns from data through training.\",\n  \"title\": \"Neural Networks Explained\",\n  \"category\": \"AI\",\n  \"tags\": [\"neural-networks\", \"deep-learning\", \"ai\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase"]
+        },
+        "description": "Add a document about neural networks"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Query - Machine Learning",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"What is machine learning?\",\n  \"limit\": 10\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["query"]
+        },
+        "description": "Search for documents about machine learning"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Query - Programming Languages",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"programming languages for web development\",\n  \"limit\": 5,\n  \"category\": \"Programming\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["query"]
+        },
+        "description": "Search for programming languages with category filter"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Query - AI Topics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"artificial intelligence and deep learning\",\n  \"limit\": 10,\n  \"tags\": [\"ai\"],\n  \"semanticWeight\": 0.7,\n  \"keywordWeight\": 0.3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["query"]
+        },
+        "description": "Search with custom weights and tag filter"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Query - Semantic Focus",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"computer systems that learn from data\",\n  \"limit\": 10,\n  \"semanticWeight\": 0.8,\n  \"keywordWeight\": 0.2\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["query"]
+        },
+        "description": "Search with higher semantic weight (should match machine learning documents)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Documents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase"]
+        },
+        "description": "List all documents in the knowledge base"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Document by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "document-id-here",
+              "description": "Document ID"
+            }
+          ]
+        },
+        "description": "Get a specific document by ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Document",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/knowledgebase/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["knowledgebase", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "document-id-here",
+              "description": "Document ID to delete"
+            }
+          ]
+        },
+        "description": "Delete a document from the knowledge base"
+      },
+      "response": []
+    }
+  ]
+}
+
